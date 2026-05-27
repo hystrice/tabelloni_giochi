@@ -1,0 +1,279 @@
+:root {
+    --bg-color: #121214;
+    --card-color: #1a1a1e;
+    --accent-color: #6366f1;
+    --text-color: #ffffff;
+    --text-muted: #a1a1aa;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.screen {
+    padding: 20px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+h1 { text-align: center; margin-top: 20px; font-size: 2.3rem; }
+.subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+
+/* Home Hub */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.menu-btn {
+    background-color: var(--card-color);
+    border: 2px solid #2e2e33;
+    border-radius: 16px;
+    padding: 25px 15px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.1s;
+}
+
+.menu-btn:active { transform: scale(0.95); }
+.menu-btn .icon { font-size: 2rem; }
+
+/* Header di navigazione */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2e2e33;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* --- CLUEDO SEGNAPUNTI --- */
+.cluedo-table-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--card-color);
+    border-radius: 12px;
+    border: 1px solid #2e2e33;
+}
+
+.cluedo-row {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid #2e2e33;
+    align-items: center;
+    height: 48px;
+}
+
+.header-row { background-color: #242429; font-weight: bold; height: 40px; }
+
+.category-divider {
+    background-color: #1f1f23;
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2e2e33;
+}
+
+.sticky-col {
+    width: 130px;
+    min-width: 130px;
+    background-color: #1a1a1e;
+    padding-left: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    border-right: 2px solid #2e2e33;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.strike-indicator { font-size: 0.7rem; opacity: 0.4; }
+
+.scrollable-cols-container {
+    display: flex;
+    overflow-x: auto;
+    width: 100%;
+    height: 100%;
+}
+
+.cluedo-cell {
+    flex: 1;
+    min-width: 60px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #2e2e33;
+    box-sizing: border-box;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.header-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 2px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.header-cell span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 40px;
+}
+
+.edit-player-btn {
+    background: none;
+    border: none;
+    font-size: 0.7rem;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.marker-cell { cursor: pointer; }
+.marker-cell:active { background-color: #2e2e33; }
+.marker-x { color: #ef4444; }
+.marker-v { color: #22c55e; }
+.marker-num { color: #f59e0b; }
+
+.row-strikethrough .sticky-col { text-decoration: line-through; color: var(--text-muted); opacity: 0.5; }
+.row-strikethrough .marker-cell { opacity: 0.2; pointer-events: none; }
+.row-strikethrough .strike-indicator { opacity: 0; }
+
+/* --- FUGITIVE SEGNAPUNTI --- */
+.fugitive-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 colonne come richiesto */
+    gap: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+    padding-bottom: 40px;
+}
+
+.fugitive-card {
+    background-color: var(--card-color);
+    border: 1px solid #2e2e33;
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.fugitive-card:active { transform: scale(0.95); }
+.card-selected { border-color: var(--accent-color); background-color: #151519; }
+.fugitive-number { font-size: 1.1rem; font-weight: bold; margin-top: -6px; }
+.fugitive-marker { font-size: 0.9rem; position: absolute; bottom: 2px; font-weight: bold; }
+
+.f-pallino { color: #38bdf8; }
+.f-croce { color: #f43f5e; }
+.f-v { color: #a855f7; }
+
+/* --- GLOBAL BOTTOM SHEETS --- */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: flex-end;
+    z-index: 999;
+}
+
+.bottom-sheet {
+    background-color: #1a1a1e;
+    width: 100%;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-top: 1px solid #2e2e33;
+}
+
+.bottom-sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.bottom-sheet-header h3 { margin: 0; font-size: 1.1rem; }
+.close-sheet-btn { background: #2e2e33; border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+
+.marker-options-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+.fugitive-options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+
+.marker-opt-btn, .fugitive-opt-btn {
+    background-color: #242429;
+    border: 1px solid #3a3a42;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.2rem;
+    padding: 12px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.marker-opt-btn small, .fugitive-opt-btn small { font-size: 0.65rem; color: var(--text-muted); }
+.marker-opt-btn:active, .fugitive-opt-btn:active { background-color: #2e2e33; }
+
+.btn-x { border-color: rgba(239, 68, 68, 0.4); }
+.btn-v { border-color: rgba(34, 197, 94, 0.4); }
+.btn-num { color: #f59e0b; }
+.btn-f-pallino { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+.btn-f-croce { color: #f43f5e; border-color: rgba(244, 63, 94, 0.4); }
+.btn-f-v { color: #a855f7; border-color: rgba(168, 85, 247, 0.4); }
+
+.clear-marker-btn {
+    width: 100%; background-color: #2e1a1a; border: 1px solid #ef4444; color: #ef4444;
+    border-radius: 10px; padding: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer;
+}
+.clear-marker-btn:active { background-color: #451a1a; }

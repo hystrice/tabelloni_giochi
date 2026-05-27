@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Game Scorer Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="screen">
+        <h1>🎲 Game Scorer</h1>
+        <p class="subtitle">Seleziona un gioco per iniziare</p>
+        
+        <div class="menu-grid">
+            <button class="menu-btn" onclick="loadGame('cluedo')">
+                <span class="icon">🔍</span>
+                <span class="title">Cluedo</span>
+            </button>
+            <button class="menu-btn" onclick="loadGame('fugitive')">
+                <span class="icon">🏃‍♂️</span>
+                <span class="title">Fugitive</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN (Contenitore Dinamico) -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <button class="back-btn" onclick="goHome()">⬅ Torna alla Home</button>
+            <h2 id="game-title">Gioco</h2>
+        </div>
+        
+        <div id="game-container"></div>
+    </div>
+
+    <!-- BOTTOM SHEET: MENU CLUEDO -->
+    <div id="marker-menu-overlay" class="menu-overlay hidden" onclick="closeMarkerMenu()">
+        <div class="bottom-sheet" onclick="event.stopPropagation()">
+            <div class="bottom-sheet-header">
+                <h3>Seleziona Marker (Cluedo)</h3>
+                <button class="close-sheet-btn" onclick="closeMarkerMenu()">✕</button>
+            </div>
+            
+            <div class="marker-options-grid">
+                <button class="marker-opt-btn btn-x" onclick="changeMarker('❌')">❌ <small>Escludi</small></button>
+                <button class="marker-opt-btn btn-v" onclick="changeMarker('✅')">✅ <small>Certo</small></button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('1')">1</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('2')">2</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('3')">3</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('4')">4</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('5')">5</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('6')">6</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('7')">7</button>
+                <button class="marker-opt-btn btn-num" onclick="changeMarker('8')">8</button>
+            </div>
+
+            <button class="clear-marker-btn" onclick="changeMarker('')">🗑️ Cancella Marker</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM SHEET: MENU FUGITIVE -->
+    <div id="fugitive-menu-overlay" class="menu-overlay hidden" onclick="closeFugitiveMenu()">
+        <div class="bottom-sheet" onclick="event.stopPropagation()">
+            <div class="bottom-sheet-header">
+                <h3>Seleziona Marker (Fugitive)</h3>
+                <button class="close-sheet-btn" onclick="closeFugitiveMenu()">✕</button>
+            </div>
+            
+            <div class="fugitive-options-grid">
+                <button class="fugitive-opt-btn btn-f-pallino" onclick="changeFugitiveMarker('●')">● <small>Indizio</small></button>
+                <button class="fugitive-opt-btn btn-f-croce" onclick="changeFugitiveMarker('✗')">✗ <small>Escluso</small></button>
+                <button class="fugitive-opt-btn btn-f-v" onclick="changeFugitiveMarker('∧')">∧ <small>Rifugio</small></button>
+            </div>
+
+            <button class="clear-marker-btn" onclick="changeFugitiveMarker('')">🗑️ Rimuovi Marker</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

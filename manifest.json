@@ -1,0 +1,19 @@
+{
+  "name": "Game Scorer Notebook",
+  "short_name": "GameScorer",
+  "description": "Segnapunti digitale per Cluedo e Fugitive",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#121214",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3425/3425950.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+  "id": "game-scorer-hub-id"
+}
